@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instituto Clínico | Medicina Estética y Antienvejecimiento</title>
+  <meta name="description" content="Instituto Clínico de Medicina Estética y Antienvejecimiento. Salud masculina, salud femenina, longevidad funcional, medicina estética y bienestar integral en Costa Rica." />
+  <style>
+    :root{
+      --black:#070707;
+      --graphite:#161616;
+      --gold:#D4AF37;
+      --gold-soft:#F2D77B;
+      --blue:#071B3A;
+      --lavender:#B8A2D8;
+      --wine:#4A0000;
+      --white:#F9F4EA;
+      --muted:#CFC7B8;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--black);color:var(--white);line-height:1.6;}
+    h1,h2,h3,.brand{font-family:Georgia,'Times New Roman',serif;letter-spacing:.04em;}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,7,7,.86);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,.22)}
+    .nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:22px}
+    .nav .logoWrap{display:flex;align-items:center;gap:12px;min-width:0}
+    .nav img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid rgba(212,175,55,.5)}
+    .nav .brand{font-size:15px;color:var(--gold-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+    .navlinks{display:flex;gap:18px;font-size:13px;color:#eee;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border:1px solid var(--gold);border-radius:999px;background:linear-gradient(135deg,var(--gold),#8E6D16);color:#080808;font-weight:700;letter-spacing:.03em;box-shadow:0 12px 30px rgba(212,175,55,.18)}
+    .btn.secondary{background:transparent;color:var(--gold-soft);border-color:rgba(212,175,55,.55);box-shadow:none}
+    .hero{min-height:100vh;display:grid;place-items:center;padding:120px 20px 70px;position:relative;overflow:hidden;background:
+      radial-gradient(circle at 80% 40%,rgba(212,175,55,.16),transparent 28%),
+      linear-gradient(120deg,rgba(7,7,7,.92),rgba(7,7,7,.72)),
+      url('assets/hero_banner.png') center/cover no-repeat;}
+    .hero:after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--black));}
+    .heroInner{max-width:1120px;position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+    .eyebrow{color:var(--gold-soft);text-transform:uppercase;letter-spacing:.18em;font-size:13px;margin-bottom:18px}
+    h1{font-size:clamp(42px,7vw,86px);line-height:.95;margin:0 0 22px;color:var(--gold-soft);text-transform:uppercase;text-shadow:0 12px 35px rgba(0,0,0,.45)}
+    .subtitle{font-size:clamp(18px,2.4vw,26px);color:#fff;max-width:760px;margin-bottom:30px}
+    .heroCard{background:linear-gradient(160deg,rgba(22,22,22,.9),rgba(74,0,0,.75));border:1px solid rgba(212,175,55,.32);border-radius:28px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+    .heroCard img{border-radius:22px;border:1px solid rgba(212,175,55,.35);height:360px;width:100%;object-fit:cover;object-position:center top}
+    .heroCard p{color:var(--muted);margin:18px 0 0;font-size:15px}
+    section{padding:90px 20px}
+    .container{max-width:1180px;margin:auto}
+    .sectionTitle{font-size:clamp(32px,4.5vw,56px);line-height:1.05;color:var(--gold-soft);margin:0 0 18px;text-transform:uppercase}
+    .sectionLead{font-size:18px;color:var(--muted);max-width:900px;margin:0 0 42px}
+    .philosophy{background:linear-gradient(180deg,var(--black),#130808)}
+    .quoteBox{border-left:3px solid var(--gold);padding:22px 0 22px 28px;font-size:22px;color:#fff;max-width:980px}
+    .serviceGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .serviceCard{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid rgba(212,175,55,.22);border-radius:24px;padding:24px;min-height:270px}
+    .serviceCard h3{color:var(--gold-soft);font-size:24px;margin:0 0 16px}
+    .serviceCard ul{list-style:none;padding:0;margin:0;color:var(--muted);font-size:15px}
+    .serviceCard li{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    .masculina{background:radial-gradient(circle at 20% 20%,rgba(212,175,55,.13),transparent 32%),var(--black)}
+    .femenina{background:radial-gradient(circle at 80% 15%,rgba(184,162,216,.22),transparent 30%),linear-gradient(180deg,var(--blue),#030A18)}
+    .editorial{background:radial-gradient(circle at 75% 25%,rgba(212,175,55,.18),transparent 28%),linear-gradient(180deg,var(--wine),#120000)}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .poster{border-radius:26px;overflow:hidden;border:1px solid rgba(212,175,55,.32);background:#111;box-shadow:0 24px 60px rgba(0,0,0,.36)}
+    .poster img{height:430px;width:100%;object-fit:cover;object-position:top center;transition:transform .4s ease}
+    .poster:hover img{transform:scale(1.035)}
+    .poster figcaption{padding:16px;color:var(--muted);font-size:14px}
+    .whyGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .why{padding:24px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.2)}
+    .why strong{display:block;color:var(--gold-soft);font-family:Georgia,serif;font-size:21px;margin-bottom:8px}
+    .cta{background:linear-gradient(135deg,#050505,#1C1100);text-align:center;border-top:1px solid rgba(212,175,55,.25);border-bottom:1px solid rgba(212,175,55,.25)}
+    .cta .big{font-size:clamp(34px,5vw,64px);color:var(--gold-soft);font-family:Georgia,serif;text-transform:uppercase;line-height:1.05;margin:0 0 18px}
+    .contactGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+    .contact{border:1px solid rgba(212,175,55,.25);border-radius:18px;padding:18px;background:rgba(255,255,255,.035);color:var(--muted)}
+    footer{padding:34px 20px;color:#9E9688;background:#030303;text-align:center;font-size:13px}
+    @media (max-width:900px){.heroInner{grid-template-columns:1fr}.navlinks{display:none}.serviceGrid,.gallery,.whyGrid,.contactGrid{grid-template-columns:1fr 1fr}.heroCard img{height:300px}}
+    @media (max-width:560px){.serviceGrid,.gallery,.whyGrid,.contactGrid{grid-template-columns:1fr}section{padding:64px 18px}.poster img{height:520px}.nav .brand{font-size:12px}.btn{width:100%;}.hero{padding-top:100px}.heroCard{padding:18px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="logoWrap" href="#inicio"><img src="assets/logo.png" alt="Logo Instituto Clínico"><span class="brand">Instituto Clínico</span></a>
+      <div class="navlinks">
+        <a href="#filosofia">Filosofía</a><a href="#servicios">Servicios</a><a href="#rostros">Rostros</a><a href="#contacto" class="btn secondary">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="inicio" class="hero">
+    <div class="heroInner">
+      <div>
+        <div class="eyebrow">Medicina estética · Antienvejecimiento · Longevidad funcional</div>
+        <h1>La belleza no tiene edad ni color</h1>
+        <p class="subtitle">Para la mejor versión de ti, hoy y siempre.</p>
+        <a class="btn" href="https://wa.me/50671434051" target="_blank" rel="noopener">Agendar valoración clínica</a>
+      </div>
+      <aside class="heroCard">
+        <img src="assets/editorial_1.png" alt="Campaña editorial multicultural del Instituto Clínico">
+        <p>Una visión médica y humana centrada en bienestar, identidad, dignidad y calidad de vida.</p>
+      </aside>
+    </div>
+  </main>
+
+  <section id="filosofia" class="philosophy">
+    <div class="container">
+      <h2 class="sectionTitle">Nuestra filosofía</h2>
+      <p class="sectionLead">Creemos que cada persona merece sentirse bien consigo misma, independientemente de su edad, historia, origen, cuerpo o estilo de vida.</p>
+      <div class="quoteBox">Acompañamos a cada paciente hacia una vida más saludable, activa y plena mediante medicina estética, antienvejecimiento, salud funcional y atención médica personalizada.</div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="container">
+      <h2 class="sectionTitle">Servicios</h2>
+      <p class="sectionLead">Un abordaje integral para la salud, la imagen y la funcionalidad de hombres y mujeres.</p>
+      <div class="serviceGrid">
+        <article class="serviceCard"><h3>Salud masculina</h3><ul><li>Disfunción eréctil</li><li>Fatiga crónica</li><li>Sarcopenia</li><li>Caída del cabello</li><li>Optimización hormonal</li></ul></article>
+        <article class="serviceCard"><h3>Salud femenina</h3><ul><li>Incontinencia urinaria</li><li>Melasma</li><li>Fibromialgia</li><li>Oncoestética</li><li>Bienestar íntimo femenino</li></ul></article>
+        <article class="serviceCard"><h3>Medicina estética</h3><ul><li>Toxina botulínica</li><li>Melasma y manchas</li><li>Acrocordones</li><li>Lunares y verrugas</li><li>Rejuvenecimiento facial</li></ul></article>
+        <article class="serviceCard"><h3>Dolor y funcionalidad</h3><ul><li>Fascitis plantar</li><li>Espolón calcáneo</li><li>Dolor crónico</li><li>Composición corporal</li><li>Programas personalizados</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="masculina">
+    <div class="container">
+      <h2 class="sectionTitle">Línea masculina</h2>
+      <p class="sectionLead">Negro, dorado, fuerza y carácter. Salud masculina, vitalidad y envejecimiento saludable.</p>
+      <div class="gallery"><figure class="poster"><img src="assets/masculina_1.png"><figcaption>Manejo integral de fatiga, vitalidad y rendimiento.</figcaption></figure><figure class="poster"><img src="assets/masculina_2.png"><figcaption>Control del envejecimiento con enfoque médico personalizado.</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="femenina">
+    <div class="container">
+      <h2 class="sectionTitle">Línea femenina</h2>
+      <p class="sectionLead">Azul profundo, lavanda y dorado. Serenidad, confianza, salud femenina y calidad de vida.</p>
+      <div class="gallery"><figure class="poster"><img src="assets/femenina_1.png"><figcaption>Tratamientos para salud femenina con elegancia y respeto.</figcaption></figure><figure class="poster"><img src="assets/femenina_2.png"><figcaption>Funcionalidad, movimiento y bienestar integral.</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section id="rostros" class="editorial">
+    <div class="container">
+      <h2 class="sectionTitle">Rostros de la diversidad</h2>
+      <p class="sectionLead">Una campaña editorial que celebra la belleza humana en todas sus formas.</p>
+      <div class="gallery">
+        <figure class="poster"><img src="assets/editorial_1.png"><figcaption>La belleza no tiene edad ni color.</figcaption></figure>
+        <figure class="poster"><img src="assets/editorial_2.png"><figcaption>Multiculturalidad, elegancia y dignidad.</figcaption></figure>
+        <figure class="poster"><img src="assets/editorial_3.png"><figcaption>Identidad, historia y bienestar.</figcaption></figure>
+        <figure class="poster"><img src="assets/editorial_4.png"><figcaption>La medicina estética como experiencia humana.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="sectionTitle">¿Por qué elegirnos?</h2>
+      <div class="whyGrid">
+        <div class="why"><strong>Atención médica profesional</strong>Evaluación clínica personalizada antes de cada procedimiento.</div>
+        <div class="why"><strong>Enfoque integral</strong>Unimos estética, funcionalidad, salud y bienestar.</div>
+        <div class="why"><strong>Resultados naturales</strong>Buscamos una mejor versión de cada persona, no una apariencia artificial.</div>
+        <div class="why"><strong>Tecnología avanzada</strong>Protocolos modernos orientados a seguridad y calidad.</div>
+        <div class="why"><strong>Diversidad real</strong>Una marca que representa distintas edades, cuerpos, culturas e historias.</div>
+        <div class="why"><strong>Seguimiento</strong>Acompañamiento médico y planes adaptados a cada paciente.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="cta">
+    <div class="container">
+      <p class="big">Agenda tu valoración clínica</p>
+      <p class="sectionLead" style="margin-left:auto;margin-right:auto">Estamos listos para acompañarte hacia una vida más saludable, activa y plena.</p>
+      <a class="btn" href="https://wa.me/50671434051" target="_blank" rel="noopener">WhatsApp 7143-4051</a>
+      <div class="contactGrid">
+        <div class="contact"><strong>WhatsApp</strong><br>7143-4051</div>
+        <div class="contact"><strong>Facebook</strong><br>Instituto Clínico CR</div>
+        <div class="contact"><strong>Instagram</strong><br>@institutoclinicocr</div>
+        <div class="contact"><strong>Email</strong><br>institutoclinicocr@gmail.com</div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer>© Instituto Clínico de Medicina Estética y Antienvejecimiento · By Clínica Dam · Costa Rica</footer>
+</body>
+</html>
